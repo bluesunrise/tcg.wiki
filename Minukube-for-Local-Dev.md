@@ -67,3 +67,13 @@ kubectl exec -it picasa-influxdb2-0 -- bash -c 'influx bucket create -n monitore
 kubectl exec -it picasa-influxdb2-0 -- bash -c 'influx bucket delete -n raw -o influxdata'
 kubectl exec -it picasa-influxdb2-0 -- bash -c 'influx bucket delete -n monitored -o influxdata'
 ```
+
+## Container Management
+There are a lot of different ways to push containers into the Minikube k8s instance. 
+(https://minikube.sigs.k8s.io/docs/handbook/pushing/) You can use whichever
+you're comfortable with, but the preference is the 1st one in the list which is to link your 
+local docker environment to the minikube docker instance. So when you build containers, they're 
+immediately available within minikube for deployment. 
+* Linux/OSX: `eval $(minikube docker-env)`
+* Windows (Powershell): `& minikube -p minikube docker-env --shell powershell | Invoke-Expression`
+
